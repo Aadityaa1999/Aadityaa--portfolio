@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aadityaa Pandian - Data Analyst Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1724;
+      --panel: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #5eead4;
+      --glass: rgba(255 255 255 / 0.04);
+      --card: linear-gradient(135deg, rgba(255 255 255 / 0.02), rgba(255 255 255 / 0.01));
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: #e6eef6;
+      overflow-x: hidden;
+      height: 100%;
+    }
+    #matrix {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      background: black;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 28px;
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 23, 36, 0.85);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.9);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .avatar {
+      width: 68px; height: 68px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--accent), #3dd9b8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      color: #042027;
+      user-select: none;
+      text-shadow: 0 0 8px #5eead4, 0 0 12px #5eead4, 0 0 16px #5eead4;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      animation: flicker 3s infinite;
+    }
+    .title {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 1.5px;
+    }
+    .btn {
+      background: transparent;
+      border: 1px solid rgba(255 255 255 / 0.06);
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: inherit;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+      background-color: var(--accent);
+      color: #042027;
+      border-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent), 0 0 12px var(--accent), 0 0 16px var(--accent);
+    }
+    main {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+    }
+    section {
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255 255 255 / 0.03);
+    }
+    .hero h2 {
+      margin-top: 0;
+    }
+    .accent-line {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(94, 234, 212, 0.2), rgba(94, 234, 212, 0.06));
+      margin: 14px 0 22px 0;
+    }
+    .section-title {
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      text-shadow: 0 0 3px var(--accent), 0 0 6px var(--accent);
+      animation: flicker 2.5s infinite alternate;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255 255 255 / 0.02);
+      border: 1px solid rgba(255 255 255 / 0.03);
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      user-select: none;
+      white-space: nowrap;
+      position: relative;
+    }
+    .skill[data-level]::after {
+      content: attr(data-level);
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      user-select: none;
+    }
+    .experience {
+      max-height: 350px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .experience::-webkit-scrollbar {
+      width: 6px;
+    }
+    .experience::-webkit-scrollbar-thumb {
+      background-color: var(--accent);
+      border-radius: 3px;
+    }
+    .exp-item {
+      margin-bottom: 20px;
+    }
+    .exp-item h4 {
+      margin: 0 0 4px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      text-shadow: 0 0 6px var(--accent);
+    }
+    .exp-item p {
+      margin: 0 0 8px 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-style: italic;
+    }
+    .exp-item ul {
+      margin: 0;
+      padding-left: 20px;
+      list-style-type: disc;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      user-select: none;
+    }
+    a.link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: text-shadow 0.3s ease;
+    }
+    a.link:hover {
+      text-decoration: underline;
+      text-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent);
+    }
+    /* Scroll animations */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    [data-animate].visible {
+      opacity: 1;
+      transform: none;
+    }
+    /* Projects slider */
+    .projects-slider {
+      position: relative;
+      overflow: hidden;
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.4s ease;
+      gap: 14px;
+      will-change: transform;
+      padding-bottom: 14px;
+      cursor: grab;
+    }
+    .project {
+      flex: 0 0 320px;
+      background: linear-gradient(180deg, rgba(255 255 255 / 0.015), rgba(255 255 255 / 0.01));
+      border: 1px solid rgba(255 255 255 / 0.03);
+      border-radius: 12px;
+      padding: 16px 20px;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.3s ease;
+    }
+    .project:hover {
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.8);
+    }
+    .project h3 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      color: #b8f1e9;
+      animation: flicker 2.5s infinite alternate;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-style: normal;
+    }
+    .tech {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: auto;
+      font-style: italic;
+    }
+    /* Slider arrows */
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(94, 234, 212, 0.3);
+      border: none;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #042027;
+      font-weight: 700;
+      user-select: none;
+      transition: background-color 0.3s ease;
+      z-index: 2;
+    }
+    .slider-arrow:hover {
+      background: var(--accent);
+      color: #042027;
+    }
+    .slider-arrow.left {
+      left: 5px;
+    }
+    .slider-arrow.right {
+      right: 5px;
+    }
+    /* Responsive */
+    @media (max-width: 920px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .projects-slider {
+        padding-bottom: 10px;
+      }
+      .project {
+        flex: 0 0 90vw;
+      }
+    }
+    /* Animations */
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 6px var(--accent), 0 0 12px var(--accent);
+      }
+      20%, 22%, 24%, 55% {
+        opacity: 0.4;
+        text-shadow: none;
+      }
+    }
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    /* Skill bars */
+    .skill-bar {
+      position: relative;
+      background: rgba(255 255 255 / 0.02);
+      border-radius: 999px;
+      height: 10px;
+      width: 100%;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      background: var(--accent);
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      transition: width 1.5s ease;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <div class="container">
+    <header data-animate>
+      <div class="brand">
+        <div class="avatar">AP</div>
+        <div>
+          <h1>Aadityaa Pandian</h1>
+          <div class="title">Data Analyst</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="toggleTheme" class="btn" aria-label="Toggle dark mode">Toggle Dark</button>
+        <a href="#contact" class="btn">Contact Me</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero card" data-animate>
+        <h2>Hi — I’m Aadityaa</h2>
+        <p>I bridge the gap between business strategy and technical execution. With expertise in Python, SQL, Tableau, Power BI, and AI-driven analytics, I deliver actionable insights that drive growth and efficiency. I am passionate about transforming complex datasets into compelling visual stories and strategic solutions.</p>
+        <div class="accent-line"></div>
+      </section>
+
+      <section class="card" data-animate>
+        <h2 class="section-title">Career Goals</h2>
+        <p>
+          As a driven data analyst, I aim to leverage my blend of business acumen and technical expertise to deliver data-driven strategies that accelerate growth and optimize operations. I thrive in collaborative environments where I can continue expanding my skills with emerging AI and analytics technologies.
+        </p>
+      </section>
+
+      <section class="card" data-animate>
+        <h2 class="section-title">Education & Certifications</h2>
+        <ul>
+          <li><strong>Bachelor of Science</strong> in Information Technology Management, University of Texas at Dallas</li>
+          <li>Certified Data Analyst – Tableau & Power BI (planned)</li>
+          <li>Ongoing courses in AI & Machine Learning</li>
+        </ul>
+      </section>
+
+      <section class="card" data-animate>
+        <h2 class="section-title">Soft Skills & Strengths</h2>
+        <ul>
+          <li>Excellent communication bridging technical and non-technical stakeholders</li>
+          <li>Strong analytical mindset with attention to detail</li>
+          <li>Agile and quick learner, passionate about continuous improvement</li>
+          <li>Problem-solving and critical thinking</li>
+        </ul>
+      </section>
+
+      <aside>
+        <div class="card" data-animate>
+          <div class="section-title">Skills</div>
+          <div class="skills" aria-label="List of skills">
+            <div class="skill" data-level="Advanced">Python
+              <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill" data-level="Advanced">SQL
+              <div class="skill-bar"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill" data-level="Intermediate">Tableau
+              <div class="skill-bar"><div class="skill-bar-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="skill" data-level="Intermediate">Power BI
+              <div class="skill-bar"><div class="skill-bar-fill" style="width: 70%;"></div></div>
+            </div>
+            <div class="skill" data-level="Intermediate">LangChain</div>
+            <div class="skill" data-level="Intermediate">OpenAI</div>
+            <div class="skill" data-level="Advanced">Excel</div>
+            <div class="skill" data-level="Intermediate">GitHub</div>
+          </div>
+
+          <div class="section-title" style="margin-top: 24px;">Experience</div>
+          <div class="experience" tabindex="0" aria-label="Work experience details">
+            <div class="exp-item">
+              <h4>Bay Area Auto Empire – Bay Area, CA</h4>
+              <p>Sep 2024 – Present</p>
+              <ul>
+                <li>Led data analysis initiatives to improve pricing accuracy and reduce stock discrepancies by 20%.</li>
+                <li>Developed Power BI dashboards to track sales performance and team productivity.</li>
+                <li>Automated monthly reporting processes, saving 12+ hours of manual work.</li>
+              </ul>
+            </div>
+            <div class="exp-item">
+              <h4>Commodit Edge LLC – Dallas, TX (Intern)</h4>
+              <p>Jan 2024 – Apr 2024</p>
+              <ul>
+                <li>Designed interactive Power BI dashboards with dynamic JavaScript visualizations.</li>
+                <li>Conducted advanced data modeling and performance optimization.</li>
+                <li>Streamlined reporting workflows, improving efficiency by 15%.</li>
+              </ul>
+            </div>
+            <div class="exp-item">
+              <h4>SETA Ingredients – Chennai, India</h4>
+              <p>Jun 2021 – Jul 2022</p>
+              <ul>
+                <li>Enhanced business intelligence processes with Tableau and Power BI, reducing reporting time by 25%.</li>
+                <li>Developed SQL queries for data extraction, cleaning, and transformation.</li>
+                <li>Collaborated with cross-functional teams to deliver actionable insights for strategic decision-making.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="card projects-slider" data-animate>
+      <h2 class="section-title">Projects</h2>
+      <button class="slider-arrow left" aria-label="Previous project">&#9664;</button>
+      <button class="slider-arrow right" aria-label="Next project">&#9654;</button>
+      <div id="sliderTrack" class="slider-track" tabindex="0" aria-label="Projects slider">
+        <div class="project">
+          <h3>KiCad Assistant: AI Agent for PCB Circuit Design</h3>
+          <div class="meta">Apr 2024 – May 2024</div>
+          <p>Built an AI-powered assistant for designing PCB circuits in KiCad using natural language commands.</p>
+          <p class="tech">Python, LangChain, OpenAI, Cursor AI, KiCad</p>
+        </div>
+        <div class="project">
+          <h3>COVID-19 Trend Forecasting and Analysis with AI</h3>
+          <div class="meta">Jan 2023 – Mar 2023</div>
+          <p>Created an AI chatbot to analyze structured COVID-19 datasets and deliver insights, built predictive models, and designed interactive dashboards.</p>
+          <p class="tech">Python, SQL, Tableau, LangChain</p>
+        </div>
+        <!-- Add more projects here -->
+      </div>
+    </section>
+
+    <footer id="contact" data-animate>
+      <p>Email: <a class="link" href="mailto:axp220083@utdallas.edu">axp220083@utdallas.edu</a></p>
+      <p>LinkedIn: <a class="link" href="https://www.linkedin.com/in/aadityaa-pandian" target="_blank" rel="noopener noreferrer">linkedin.com/in/aadityaa-pandian</a></p>
+      <p>GitHub: <a class="link" href="#" target="_blank" rel="noopener noreferrer">Add Your GitHub Here</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // Matrix animation
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()-_=+[]{}|;:,.<>?'.split('');
+    const fontSize = 16;
+    const columns = Math.floor(width / fontSize);
+    const drops = new Array(columns).fill(1);
+
+    function draw() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = '#5eead4';
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+    setInterval(draw, 50);
+
+    // Animate elements on scroll
+    const animElems = document.querySelectorAll('[data-animate]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    animElems.forEach(elem => observer.observe(elem));
+
+    // Animate skill bars
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => {
+          bar.style.width = width;
+        }, 100);
+      });
+    });
+
+    // Dark mode toggle (just toggles a class for demo)
+    document.getElementById('toggleTheme').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      if(document.body.classList.contains('dark')){
+        document.documentElement.style.setProperty('--bg', '#010409');
+        document.documentElement.style.setProperty('--panel', '#02030A');
+        document.documentElement.style.setProperty('--muted', '#8ABAD3');
+        document.documentElement.style.setProperty('--accent', '#2AF598');
+        document.documentElement.style.setProperty('--card', 'linear-gradient(135deg, rgba(42, 245, 152, 0.2), rgba(42, 245, 152, 0.05))');
+      } else {
+        document.documentElement.style.setProperty('--bg', '#0f1724');
+        document.documentElement.style.setProperty('--panel', '#0b1220');
+        document.documentElement.style.setProperty('--muted', '#9aa4b2');
+        document.documentElement.style.setProperty('--accent', '#5eead4');
+        document.documentElement.style.setProperty('--card', 'linear-gradient(135deg, rgba(255 255 255 / 0.02), rgba(255 255 255 / 0.01))');
+      }
+    });
+
+    // Slider functionality
+    const sliderTrack = document.getElementById('sliderTrack');
+    const btnLeft = document.querySelector('.slider-arrow.left');
+    const btnRight = document.querySelector('.slider-arrow.right');
+    let currentIndex = 0;
+
+    btnLeft.addEventListener('click', () => {
+      if(currentIndex > 0) {
+        currentIndex--;
+        sliderTrack.style.transform = `translateX(${-currentIndex * 334}px)`;
+      }
+    });
+    btnRight.addEventListener('click', () => {
+      if(currentIndex < sliderTrack.children.length - 1) {
+        currentIndex++;
+        sliderTrack.style.transform = `translateX(${-currentIndex * 334}px)`;
+      }
+    });
+
+    // Allow dragging on sliderTrack
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    sliderTrack.addEventListener('mousedown', (e) => {
+      isDown = true;
+      sliderTrack.style.cursor = 'grabbing';
+      startX = e.pageX - sliderTrack.offsetLeft;
+      scrollLeft = currentIndex * 334;
+      e.preventDefault();
+    });
+    sliderTrack.addEventListener('mouseleave', () => {
+      isDown = false;
+      sliderTrack.style.cursor = 'grab';
+    });
+    sliderTrack.addEventListener('mouseup', () => {
+      isDown = false;
+      sliderTrack.style.cursor = 'grab';
+    });
+    sliderTrack.addEventListener('mousemove', (e) => {
+      if(!isDown) return;
+      const x = e.pageX - sliderTrack.offsetLeft;
+      const walk = (x - startX) * 1.5; 
+      let move = scrollLeft - walk;
+      if(move < 0) move = 0;
+      if(move > (sliderTrack.children.length - 1) * 334) move = (sliderTrack.children.length - 1) * 334;
+      sliderTrack.style.transform = `translateX(${-move}px)`;
+      currentIndex = Math.round(move / 334);
+    });
+  </script>
+</body>
+</html>
